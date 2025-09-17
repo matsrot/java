@@ -1,0 +1,762 @@
+public class Computador {
+    private String marca;
+    private String modelo;
+    private String cor;
+    private double memoria;
+    private double armazenamento;
+    private String sistemaOperacional;
+
+    void ligar(){
+        System.out.println("Computador ligando");
+    }
+    void executarTarefa (String tarefa){
+        System.out.println("executando " + tarefa);
+    }
+
+    public double getMemoria() {
+        return memoria;
+    }
+
+    public void setMemoria(double memoria) {
+        this.memoria = memoria;
+    }
+
+    public String getMarca() {
+        return marca;
+    }
+
+    public void setMarca(String marca) {
+        this.marca = marca;
+    }
+
+    public String getModelo() {
+        return modelo;
+    }
+
+    public void setModelo(String modelo) {
+        this.modelo = modelo;
+    }
+
+    public String getCor() {
+        return cor;
+    }
+
+    public void setCor(String cor) {
+        this.cor = cor;
+    }
+
+    public String getSistemaOperacional() {
+        return sistemaOperacional;
+    }
+
+    public void setSistemaOperacional(String sistemaOperacional) {
+        this.sistemaOperacional = sistemaOperacional;
+    }
+
+    public double getArmazenamento() {
+        return armazenamento;
+    }
+
+    public void setArmazenamento(double armazenamento) {
+        this.armazenamento = armazenamento;
+    }
+}
+
+/*
+import java.util.Date;
+
+public class Conta {
+    private int numero;
+    private double saldo;
+    private double limite;
+    private Date data;
+    private Cliente cliente;
+
+
+    Conta(double limite, int numero){
+        this.numero = 5000;
+        this.limite = 5000;
+    }
+    Conta(double limite, int numero){
+        this(numero,limite);
+    }
+
+    void depositar (double valor) {
+        if (valor > 0) {
+            saldo += valor;
+            System.out.println("Deposito de R$" + saldo + "realizado com sucesso");
+        } else {
+            System.out.println("Deposito invalido!");
+        }
+    }
+
+    void sacar (double valor){
+         double saldoDisponivel = saldo + limite;
+
+         if(valor <= saldoDisponivel && valor > 0){
+             saldo -=valor;
+             System.out.println("saque de R$"+ valor+" realizado com sucesso!");
+         }else if (valor > saldoDisponivel){
+         System.out.println("Saldo insuficiente");
+         }else{
+             System.out.println("saque não permitido");
+         }
+    }
+
+    void imprimirExtraro(){
+        System.out.println("EXTRATO DA CONTA");
+        System.out.println("Numero: "+ numero);
+        System.out.println("nome do cliente: "+cliente.nome + " " +cliente.nome);
+        System.out.println("Saldo R$"+saldo);
+        System.out.println("Data de abertura: "+ data);
+
+    }
+
+    double consultarSaldoDisponivel(){
+        return  saldo + limite;
+    }
+}*/
+
+/*
+import java.util.Date;
+
+public class ContaTeste {
+    public static void main(String[] args) {
+
+        Date data = new Date();
+
+        Cliente cliente = new Cliente("12312312312", "Matheus", "Carrijo");
+
+        Conta conta = new Conta();
+        conta.numero = 123123123;
+        conta.saldo = 620.50;
+        conta.limite = 1400;
+        conta.data  = new Date();
+        conta.cliente = cliente;
+
+        conta.depositar(1000);
+        conta.imprimirExtraro();
+        conta.sacar(500);
+        conta.imprimirExtraro();
+
+        System.out.println("saldo disponivel R$"+conta.consultarSaldoDisponivel());
+    }
+}
+*/
+
+import javax.lang.model.type.ArrayType;
+import java.time.DateTimeException;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+
+public class Evento {
+    private String descricao;
+    private TipoEvento tipo;
+    private String local;
+    private LocalDate data;
+    private LocalTime horaInicio;
+    private ArrayList<Participante> participantes;
+
+    public Evento(String descricao){
+        this.descricao = descricao;
+        this.participantes = new ArrayList<>();
+    }
+
+    public void cadastrarParticipante(Participante p){
+        this.participantes.add(p);
+    }
+
+    public void removerParticipanteporEmail(String email){
+        boolean removido = participantes.removeIf(p -> p.getEmail().equalsIgnoreCase(email));
+
+        if(removido){
+            System.out.println("participante removido");
+        }else{
+            System.out.println("participate não encomtrado");
+        }
+    }
+
+    public void exibirEvento(){
+        DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        DateTimeFormatter formatohora = DateTimeFormatter.ofPattern("HH:mm");
+        System.out.println("---Dados do evento---");
+        System.out.println("Descrição: " + descricao);
+        System.out.println("Tipo: "+ tipo);
+        System.out.println("Data: " + data.format(formato));
+        System.out.println("Hora de iniciar: " +horaInicio.format(formatohora));
+        System.out.println("participantes: ");
+
+        if (participantes.isEmpty()){
+            System.out.println("Não tem nenhum participante registrado");
+        }else {
+            for (Participante p : participantes){
+                System.out.println("Nome: "+p.getNome());
+                System.out.println("Nome: "+p.getEmail());
+                System.out.println("Nome: "+p.getInstituicao());
+            }
+        }
+
+    }
+
+    public String getDescricao(){
+        return this.descricao;
+    }
+    public  void setDescricao(String descricao){
+        this.descricao = descricao;
+    }
+
+    public ArrayList<Participante> getParticipantes(){
+        return this.participantes;
+    }
+
+    public TipoEvento getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(TipoEvento tipo) {
+        this.tipo = tipo;
+    }
+
+    public String getLocal() {
+        return local;
+    }
+
+    public void setLocal(String local) {
+        this.local = local;
+    }
+
+    public LocalDate getData() {
+        return data;
+    }
+
+    public void setData(LocalDate data) {
+        this.data = data;
+    }
+
+    public LocalTime getHoraInicio() {
+        return horaInicio;
+    }
+
+    public void setHoraInicio(LocalTime horaInicio) {
+        this.horaInicio = horaInicio;
+    }
+}
+
+import java.util.Date;
+
+public class Funcionario {
+    String nome;
+    String sobrenome;
+    double horasTrabalhadas;
+    double valorPorHora;
+    double salariototal;
+
+    String nomeCompleto(){
+        return nome + " " + sobrenome;
+    }
+
+    double salarioHora(){
+        return horasTrabalhadas * valorPorHora;
+    }
+
+    void incrementoSalario(double acrecimo){
+         horasTrabalhadas += acrecimo;
+    }
+}
+
+public class FuncionarioTeste {
+    public static void main(String[] args) {
+        Funcionario funcionario1 = new Funcionario();
+        funcionario1.nome = "matheus";
+        funcionario1.sobrenome = "rodrigues";
+        funcionario1.horasTrabalhadas = 8.0;
+        funcionario1.valorPorHora = 24.50;
+
+        System.out.println(funcionario1.nomeCompleto());
+        System.out.println(funcionario1.salarioHora());
+        funcionario1.incrementoSalario(12.90);
+        System.out.println(funcionario1.valorPorHora);
+    }
+}
+
+public class Gato {
+    String nome;
+    int idade;
+    String raca;
+    char genero;
+    char tamanho;
+    String cor;
+
+    void miar(){
+        System.out.println("Miau miau...");
+    }
+
+    void comer(String comida){
+        System.out.println("O gato "+nome+" está comendo "+ comida);
+    }
+
+    String dormir(){
+        return "Zzzzzzz...";
+    }
+
+}
+
+public class ItemPedido {
+    private String codigo;
+    private String descricao;
+    private Double valorunitario;
+    private int quantidade;
+
+    public String getCodigo() {
+        return codigo;
+    }
+
+    public void setCodigo(String codigo) {
+        this.codigo = codigo;
+    }
+
+    public String getDescricao() {
+        return descricao;
+    }
+
+    public void setDescricao(String descricao) {
+        this.descricao = descricao;
+    }
+
+    public Double getValorunitario() {
+        return valorunitario;
+    }
+
+    public void setValorunitario(Double valorunitario) {
+        this.valorunitario = valorunitario;
+    }
+
+    public int getQuantidade() {
+        return quantidade;
+    }
+
+    public void setQuantidade(int quantidade) {
+        this.quantidade = quantidade;
+    }
+}
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.printf("Digite a placa do veiculo: ");
+        String placa = scanner.nextLine().trim().toUpperCase();
+
+        placa.matches("^[A-Z]{3}-?[0-9]{4}$ | ^[A-Z]{3}[0-9][A-Z][0-9]{2}$");
+        char digito = placa.charAt(placa.length() - 1);
+        String datapagamento = "";
+        switch (digito) {
+            case '1':
+                datapagamento = "13/01/2025";
+                break;
+            case '2':
+                datapagamento = "14/01/2025";
+                break;
+            default:
+                System.out.println("final da placa invalida");
+        }
+        System.out.println("Data de pagamento é "+ datapagamento);
+
+    }}
+public class Participante {
+    private String nome;
+    private String email;
+    private String instituicao;
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getInstituicao() {
+        return instituicao;
+    }
+
+    public void setInstituicao(String instituicao) {
+        this.instituicao = instituicao;
+    }
+}
+
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.ArrayList;
+
+public class Pedido {
+    private int codigopedido;
+    private LocalDate data;
+    private LocalTime hora;
+    private ArrayList<ItemPedido> itensPedido;
+    private ItemPedido item;
+    public Pedido() {
+        this.codigopedido = itensPedido.size() + 1;
+        this.data = LocalDate.now();
+        this.hora = LocalTime.now();
+        this.itensPedido = new ArrayList<>();
+    }
+
+    public void adicionarItem(ItemPedido i){
+        this.itensPedido.add(i);
+    }
+
+    public double calcularTotal(){
+        return item.getValorunitario() * item.getQuantidade();
+    }
+
+    public void dadosPedido(){
+        System.out.println("-----------------");
+        System.out.println("codigopedido: " + getcodigopedido());
+        System.out.println("data do pedido: " + getData());
+        System.out.println("hora do pedido: " + getHora());
+        System.out.println("pedidos:");
+        System.out.println(itensPedido);
+    }
+
+    public void removerItemNome(String nome){
+        boolean r = itensPedido.removeIf(i -> i.getDescricao().equalsIgnoreCase(nome));
+        if(r){
+            System.out.println("item removido");
+        }else{
+            System.out.println("Nâo encontrado");
+        }
+    }
+
+    public int getcodigopedido() {
+        return codigopedido;
+    }
+
+    public void setCódigo(int codigopedido) {
+        this.codigopedido = codigopedido;
+    }
+
+    public LocalDate getData() {
+        return data;
+    }
+
+    public void setData(LocalDate data) {
+        this.data = data;
+    }
+
+    public LocalTime getHora() {
+        return hora;
+    }
+
+    public void setHora(LocalTime hora) {
+        this.hora = hora;
+    }
+
+    public ArrayList<ItemPedido> getItensPedido() {
+        return itensPedido;
+    }
+
+    public void setItensPedido(ArrayList<ItemPedido> itensPedido) {
+        this.itensPedido = itensPedido;
+    }
+}
+
+public class Pessoa {
+    String nome;
+    Double peso;
+    Double altura;
+
+}
+
+public class Produto {
+    String Nome;
+    double preco;
+    int quantidade;
+}
+
+public class Proprietario {
+    String nomeProprietario;
+    String cpfProprietario;
+    int idadeProprietario;
+    String logradouroProprietario;
+    String bairroProprietario;
+    String cidade;
+    String estado;
+}
+
+public class TestaAeronave {
+    public static void main(String[] args) {
+        Aeronave aeronave = new Aeronave();
+        aeronave.totalAssentos = 300;
+        aeronave.assentosReservados = 0;
+        System.out.println("Total de assentos: "+ aeronave.totalAssentos);
+        System.out.println("Assentos reservados: "+ aeronave.assentosReservados);
+        System.out.println("=====================================");
+
+        aeronave.reservarAssentos(10);
+
+        int assentosDisponiveis = aeronave.calcularAssentosDisponiveis();
+        System.out.println("assentos disponiveis: "+ assentosDisponiveis);
+        System.out.println("Total de assentos: "+ aeronave.totalAssentos);
+        System.out.println("Assentos reservados: "+ aeronave.assentosReservados);
+
+    }
+}
+
+public class Testacomputador {
+    public static void main(String[] args) {
+        Computador computador = new Computador();
+
+        computador.setMarca("Dell");
+        computador.setModelo("inspiron");
+        computador.setCor("preto");
+        computador.setMemoria(16);
+        computador.setArmazenamento(512);
+        computador.setSistemaOperacional("Windows");
+
+        computador.ligar();
+        computador.executarTarefa("firefox");
+
+    }
+}
+
+import java.time.LocalDate;
+import java.time.LocalTime;
+
+public class TestaEvento {
+    public static void main(String[] args) {
+        Evento e = new Evento("simposio de Educação");
+        e.setTipo(TipoEvento.SIMPOSIO);
+        e.setLocal("FAFRAM");
+        e.setData(LocalDate.of(2025, 9, 12));
+        e.setHoraInicio(LocalTime.of(13,30));
+
+        Participante p1 = new Participante();
+        p1.setNome("paulo");
+        p1.setEmail("paulo@sou.fafram.com.br");
+        p1.setInstituicao("FAFRAM");
+
+        Participante p2 = new Participante();
+        p2.setNome("sofia");
+        p2.setEmail("sofia@gamil.com");
+        p2.setInstituicao("FAFRAM");
+
+        e.cadastrarParticipante(p1);
+        e.cadastrarParticipante(p2);
+
+        e.exibirEvento();
+    }
+}
+
+public class TestaGato {
+    public static void main(String[] args) {
+        Gato gato = new Gato();
+        gato.nome = "cheddar";
+        gato.idade = 5;
+        gato.raca = "persa";
+        gato.genero = 'M';
+        gato.tamanho = 'M';
+        gato.cor = "Laranja";
+
+        System.out.println(gato.nome);
+        System.out.println(gato.idade);
+        System.out.println(gato.genero);
+
+        gato.miar();
+        gato.comer("Carne A5");
+        System.out.println(gato.dormir());
+    }
+}
+
+public class TestaPessoa {
+    public static void main(String[] args) {
+        Pessoa pessoa = new Pessoa();
+        pessoa.nome = "matheus";
+        pessoa.altura = 1.98;
+        pessoa.peso = 80.0;
+
+        Pessoa pessoa1 = new Pessoa();
+
+
+        double imc = pessoa.peso /
+                (Math.pow(pessoa.altura, 2));
+        System.out.println("O pesso dp " + pessoa.nome +
+                " é " + pessoa.peso + " kg e seu imc é "+ imc);
+    }
+   }
+
+public class TesteCarro {
+    public static void main(String[] args) {
+        Proprietario proprietario = new Proprietario();
+        proprietario.nomeProprietario = "Hyago";
+        proprietario.cpfProprietario = "556.789.234-3";
+        proprietario.idadeProprietario = 12;
+        proprietario.logradouroProprietario = "Rua indalescio ed Souza melo";
+        proprietario.bairroProprietario = "Santa Cruz";
+        proprietario.cidade = "ipuã";
+        proprietario.estado = "SP";
+
+        Carro carro = new Carro();
+        carro.fabricante = "volkswagen";
+        carro.modelo = "gol";
+        carro.cor = "amarelo";
+        carro.tipoCombustivel = "gasolina";
+        carro.anoFabricacao = 2000;
+        carro.valorMercado = 100000;
+        carro.proprietario = proprietario;
+
+        System.out.println("fabricante: " +carro.fabricante);
+        System.out.println("modelo: " +carro.modelo);
+        System.out.println("cor: " +carro.cor);
+        System.out.println("Tipo de combustivel: " +carro.tipoCombustivel);
+        System.out.println("ano de fabricação: " +carro.anoFabricacao);
+        System.out.println("Valor de mercado: " +carro.valorMercado);
+
+
+    }
+}
+
+import java.time.LocalDate;
+import java.time.LocalTime;
+
+public class TestePedido {
+    public static void main(String[] args) {
+        ItemPedido i1 = new ItemPedido();
+        i1.setCodigo("123123123");
+        i1.setDescricao("agua");
+        i1.setQuantidade(1);
+        i1.setValorunitario(12.0);
+
+        ItemPedido i2 = new ItemPedido();
+        i2.setCodigo("123123415");
+        i2.setDescricao("pizza");
+        i2.setQuantidade(2);
+        i2.setValorunitario(52.20);
+
+        ItemPedido i3 = new ItemPedido();
+        i3.setCodigo("1435345");
+        i3.setDescricao("guarana");
+        i3.setQuantidade(3);
+        i3.setValorunitario(5.50);
+
+        Pedido p = new Pedido();
+        p.setHora(LocalTime.of(12,30));
+        p.setData(LocalDate.of(2025, 2,12));
+
+        p.dadosPedido();
+    }
+}
+
+public class TesteProduto {
+    public static void main(String[] args) {
+        Produto produto1 = new Produto();
+        produto1.Nome = "leite";
+        produto1.preco = 7.99;
+        produto1.quantidade = 10;
+
+        Produto produto2 = new Produto();
+        produto2.Nome = "maca";
+        produto2.preco = 0.99;
+        produto2.quantidade = 15;
+
+        Produto produto3 = new Produto();
+        produto3.Nome = "agua";
+        produto3.preco = 1.99;
+        produto3.quantidade = 20;
+
+        double precoLeite = produto1.quantidade * produto1.preco;
+        double precoMaca = produto2.quantidade * produto2.preco;
+        double precoAgua = produto3.quantidade * produto3.preco;
+        double precoTotal = precoAgua + precoLeite + precoMaca;
+
+        System.out.println("o leite tem " + precoLeite);
+        System.out.println("o maca tem " + precoMaca);
+        System.out.println("o agua tem " + precoAgua);
+        System.out.println("Total: " + precoTotal);
+        String resultado = (precoTotal >= 18) ? "gastando de Mais " : "Gastando pouco";
+        System.out.println(resultado);
+    }
+}
+
+public enum TipoEvento {
+    SEMINARIO,
+    CONGRESSO,
+    WORKSHOP,
+    SIMPOSIO,
+    PALESTRA,
+    MESA_REDONDA,
+    CURSO
+}
+
+public class Aeronave {
+    int totalAssentos;
+    int assentosReservados;
+
+    void reservarAssentos (int assentos){
+        assentosReservados += assentos;
+    }
+
+    int calcularAssentosDisponiveis(){
+        return totalAssentos - assentosReservados;
+    }
+
+    void alterarTotalAssentos (int totalAssentos){
+        this.totalAssentos = totalAssentos;
+    }
+}
+
+public class Carro {
+    String fabricante;
+    String modelo;
+    String cor;
+    String tipoCombustivel;
+    int anoFabricacao;
+    double valorMercado;
+    Proprietario proprietario;
+}
+
+public class Cliente {
+    private String nome;
+    private String sobrenome;
+    private String cpf;
+
+    Cliente(String nome, String sobrenome, String cpf){
+        this.nome = nome;
+        this.sobrenome = sobrenome;
+        this.cpf = cpf;
+    }
+}
+
+public class Colaborador {
+    String nome;
+    String email;
+    String CPF;
+}
+
+import java.util.Scanner;
+public class ColaboradorTeste {
+    public static void main(String[] args) {
+        Scanner entrada = new Scanner(System.in) ;
+        System.out.print("Nome: ");
+        String nome = entrada.nextLine();
+        System.out.print("CPF: ");
+        String CPF = entrada.nextLine();
+        System.out.print("Email: ");
+        String Email = entrada.nextLine();
+        Colaborador colaborador = new Colaborador();
+        colaborador.CPF = CPF;
+        colaborador.email =  Email;
+        colaborador.nome = nome;
+    }
+}
